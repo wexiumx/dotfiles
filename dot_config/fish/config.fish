@@ -1,3 +1,7 @@
+if status is-interactive; and isatty stdin; and not set -q ZELLIJ
+  zellij
+end
+
 if status is-interactive
     keychain --eval --quiet id_ed25519 | source
 end
