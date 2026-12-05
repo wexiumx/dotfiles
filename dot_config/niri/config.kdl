@@ -45,20 +45,6 @@ blur {
     noise 0.0
 }
 
-output "HDMI-A-1" {
-    mode "2560x1440@143.912"
-    scale 1.0
-    transform "normal"
-    position x=1963 y=0
-}
-
-output "HDMI-A-2" {
-    mode "1920x1080@143.999"
-    scale 1.0
-    transform "normal"
-    position x=43 y=358
-}
-
 
 cursor {
     xcursor-theme "Bibata-Modern-Ice"
@@ -105,6 +91,8 @@ layout {
 spawn-at-startup "awww"
 spawn-at-startup "awww-daemon"
 spawn-at-startup "noctalia"
+
+spawn-at-startup "dbus-update-activation-environment" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri" "XDG_SESSION_TYPE=wayland"
 
 hotkey-overlay {
     skip-at-startup
@@ -350,3 +338,6 @@ binds {
 
 
 include "noctalia.kdl"
+
+// Monique monitor configuration
+include "monitors.kdl"
